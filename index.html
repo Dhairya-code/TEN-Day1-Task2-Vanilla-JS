@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Productivity Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="dashboard-container">
+
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="brand-group">
+          <div class="brand-badge">
+            <span class="material-symbols-outlined brand-icon" aria-hidden="true">task_alt</span>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title" data-design-text-token="display-lg">TaskFlow</h1>
+            <p class="brand-subtitle" data-design-text-token="body-md">Dynamic Productivity Dashboard</p>
+          </div>
+        </div>
+        <div class="header-status">
+          <span class="progress-pill" id="header-progress-pill" data-design-text-token="mono-md">0% done</span>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- Dashboard Statistics -->
+        <section aria-label="Task statistics" class="stats-grid">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="stat-card">
+            <header class="stat-card-header">
+              <span class="stat-label" data-design-text-token="label-sm">Total Tasks</span>
+              <span class="material-symbols-outlined stat-icon stat-icon-total" aria-hidden="true">checklist</span>
+            </header>
+            <div>
+              <p id="stat-total" class="stat-value stat-value-total" data-design-text-token="display-lg">0</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="stat-card">
+            <header class="stat-card-header">
+              <span class="stat-label" data-design-text-token="label-sm">Pending</span>
+              <span class="material-symbols-outlined stat-icon stat-icon-pending" aria-hidden="true">schedule</span>
+            </header>
+            <div>
+              <p id="stat-pending" class="stat-value stat-value-pending" data-design-text-token="display-lg">0</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="stat-card">
+            <header class="stat-card-header">
+              <span class="stat-label" data-design-text-token="label-sm">Completed</span>
+              <span class="material-symbols-outlined stat-icon stat-icon-completed" aria-hidden="true">check_circle</span>
+            </header>
+            <div>
+              <p id="stat-completed" class="stat-value stat-value-completed" data-design-text-token="display-lg">0</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Add Task Composer -->
+        <section aria-label="Add new task" class="composer-section">
+          <form id="add-task-form" class="composer-form">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="composer-field">
+              <span class="composer-label" data-design-text-token="label-sm">New task</span>
+              <div class="input-with-icon">
+                <span aria-hidden="true" class="material-symbols-outlined input-icon">edit_note</span>
+                <input id="new-task-input" type="text" required autocomplete="off" placeholder="Add a task (e.g., Audit mobile checkout contrast)..." class="composer-input">
+              </div>
+            </label>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="btn-add-task">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Task</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Search & Filter Toolbar + Task List -->
+        <section aria-label="Task list" class="task-board">
+          <div class="task-toolbar">
+            <!-- Searchbar -->
+            <form id="search-task-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="search-form">
+              <span class="material-symbols-outlined input-icon" aria-hidden="true">search</span>
+              <input id="search-task-input" type="search" aria-label="Search tasks by title" placeholder="Search tasks by title..." class="search-input">
+            </form>
+
+            <!-- Filter Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="filter-tabs-wrapper">
+              <div role="tablist" aria-label="Filter tasks by status" class="filter-tablist">
+                <button role="tab" type="button" data-filter="all" aria-selected="true" class="filter-tab is-active">
+                  <span data-design-text-token="label-lg">All</span>
+                </button>
+                <button role="tab" type="button" data-filter="pending" aria-selected="false" class="filter-tab">
+                  <span data-design-text-token="label-lg">Pending</span>
+                </button>
+                <button role="tab" type="button" data-filter="completed" aria-selected="false" class="filter-tab">
+                  <span data-design-text-token="label-lg">Completed</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Task Rows Container -->
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state hidden">
+            <span class="material-symbols-outlined empty-icon" aria-hidden="true">inbox</span>
+            <p id="empty-state-title" class="empty-title" data-design-text-token="headline-md">No tasks found</p>
+            <p id="empty-state-subtitle" class="empty-subtitle" data-design-text-token="body-md">Add a task above or clear your search filter to see your list.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
